@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Crear Cuenta</h1>
+    <p class="lead">Regístrate para gestionar citas</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="flash {{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <form action="/register" method="POST">
+        <label>Nombre Completo</label>
+        <input type="text" name="name" required>
+
+        <label>Usuario</label>
+        <input type="text" name="username" required>
+
+        <label>Correo</label>
+        <input type="email" name="email" required>
+
+        <label>Contraseña</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Registrarme</button>
+    </form>
+
+    <p style="text-align:center; margin-top:1rem;">
+        ¿Ya tienes cuenta?
+        <a href="/login" style="color: var(--accent); font-weight:600;">Inicia Sesión</a>
+    </p>
+</div>
+{% endblock %}
